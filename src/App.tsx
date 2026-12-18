@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Briefcase,
+  ChevronDown,
+  ChevronUp,
   Compass,
   FolderGit2,
   Github,
@@ -355,8 +357,20 @@ export function App() {
                     onClick={() => setSheetExpanded((s) => !s)}
                   />
                   <div className="station-header">
-                    <h2 className="station-title">{currentStop.planetName}</h2>
-                    <span className="station-sector">{currentStop.sector}</span>
+                    <div>
+                      <h2 className="station-title">{currentStop.planetName}</h2>
+                      <span className="station-sector">{currentStop.sector}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="mobile-expand-btn"
+                      aria-expanded={sheetExpanded}
+                      aria-label={sheetExpanded ? 'Collapse section' : 'Expand section'}
+                      onClick={() => setSheetExpanded((s) => !s)}
+                    >
+                      <span>{sheetExpanded ? 'Less' : 'Expand'}</span>
+                      {sheetExpanded ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
+                    </button>
                   </div>
 
                   <div className="station-body">
