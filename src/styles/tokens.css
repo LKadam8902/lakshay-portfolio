@@ -1,0 +1,113 @@
+:root {
+  color-scheme: dark;
+
+  /* Sky & Twilight Space Palette */
+  --sky-indigo: #1c1a3d;
+  --sky-indigo-dark: #19162d;
+  --sky-plum: #4a2547;
+  --sky-plum-dark: #35203c;
+  --dusk-magenta: #c2577a;
+  --shadow-tint: #4b3f72;
+  --iron: #3f3d56;
+
+  /* Ink & Glass Tokens */
+  --cream: #f1ddb5;
+  --ink: #f4e3c2;
+  --ink-muted: rgba(244, 227, 194, 0.72);
+  --ink-faint: rgba(244, 227, 194, 0.14);
+  --on-ink: #1c1a3d;
+
+  --glass-bg: rgba(13, 11, 26, 0.68);
+  --glass-bg-strong: rgba(13, 11, 26, 0.85);
+  --glass-rim: inset 0 1px 0 rgba(242, 243, 244, 0.42),
+    inset 0 0 0 1px rgba(242, 243, 244, 0.14);
+  --panel-shadow: 0 16px 40px rgba(25, 22, 45, 0.45);
+
+  /* Accent & Semantic Colors */
+  --sunflower: #f4cf57;
+  --sunflower-light: #f6d879;
+  --lantern: #ffb347;
+  --brass: #e3b04b;
+  --petal: #ee8aa8;
+  --petal-light: #f2a3b8;
+  --teal: #3fa39c;
+  --meadow: #9cc45a;
+
+  /* Radii */
+  --radius: 36px;
+  --radius-inner: 26px;
+  --dock-w: min(440px, 40vw);
+
+  /* Typography */
+  --font-title: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-label: 'Space Grotesk', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 45%, #161124 0%, #090814 55%, #04030a 100%);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+html.express-mode,
+html.express-mode body,
+html.express-mode #root,
+body.express-mode,
+body.express-mode #root {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100%;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sunflower);
+  outline-offset: 2px;
+}
+
+/* Scrollbar inside glass cards */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 227, 194, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 227, 194, 0.4);
+}
