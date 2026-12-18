@@ -228,14 +228,15 @@ export function App() {
       {/* Persistent Top Corner Chrome */}
       <div className="top-chrome">
         <div style={{ display: 'flex', gap: 8, pointerEvents: 'auto' }}>
-          <button
-            type="button"
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
             className="chrome-pill glass-pill"
-            onClick={openExpress}
           >
             <FileText size={16} />
             Résumé
-          </button>
+          </a>
           <a
             href="https://github.com/LKadam8902/"
             target="_blank"
@@ -310,14 +311,14 @@ export function App() {
                     {PROFILE.role} · {PROFILE.location}. {PROFILE.tagline}
                   </p>
                   <div className="hero-links">
-                    <button
-                      type="button"
+                    <a
+                      href="/resume.pdf"
+                      target="_blank"
+                      rel="noreferrer"
                       className="hero-link"
-                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
-                      onClick={openExpress}
                     >
                       Résumé
-                    </button>
+                    </a>
                     {PROFILE.links.map((l) => (
                       <a
                         key={l.label}

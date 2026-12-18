@@ -130,14 +130,14 @@ export const StationContent: React.FC<StationContentProps> = ({
           Express: 30-second version
         </button>
         <div className="hero-links" style={{ marginBottom: 0 }}>
-          <button
-            type="button"
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
             className="hero-link"
-            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
-            onClick={onExpress}
           >
             Résumé ↗
-          </button>
+          </a>
           {PROFILE.links.map((l) => (
             <a
               key={l.label}
