@@ -66,7 +66,7 @@ export const PROFILE = {
   headline: 'Building systems that matter.',
   tagline:
     "I'm Lakshay, a software developer crafting reliable backend systems and thoughtful AI-powered experiences.",
-  portraitUrl: 'https://lakshay-portfolio-alpha.vercel.app/assets/lakshay-kadam.jpeg?v=2',
+  portraitUrl: '/assets/lakshay-kadam.jpeg',
   email: 'kadamlakshay02@gmail.com',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lakshay-kadam89' },
@@ -291,7 +291,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     images: [
       {
-        src: 'https://lakshay-portfolio-alpha.vercel.app/assets/buildt-agentic-studio.png',
+        src: '/assets/buildt-agentic-studio.png',
         caption: 'BuildIt Agentic Studio interface',
       },
     ],
@@ -312,7 +312,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     images: [
       {
-        src: 'https://lakshay-portfolio-alpha.vercel.app/assets/workmax-dashboard.png',
+        src: '/assets/workmax-dashboard.png',
         caption: 'WorkMax dashboard',
       },
     ],
