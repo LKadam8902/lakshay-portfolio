@@ -47,6 +47,8 @@ export function App() {
   const [activeStop, setActiveStop] = useState<StopId>('home');
   const [cardOpen, setCardOpen] = useState(true);
   const [sheetExpanded, setSheetExpanded] = useState(false);
+  const [dragHeightVh, setDragHeightVh] = useState<number | null>(null);
+  const dragStartRef = useRef<{ y: number; startVh: number; moved: boolean } | null>(null);
   const [cockpitMode, setCockpitMode] = useState(false);
   const [cruising, setCruising] = useState(false);
   const [visited, setVisited] = useState<Set<StopId>>(() => new Set(['home']));
@@ -347,16 +349,92 @@ export function App() {
               {/* Station Detail Card */}
               {cardOpen && !cockpitMode && (
                 <aside
-                  className={`station-dock glass ${sheetExpanded ? 'expanded' : ''}`}
+                  className={`station-dock glass ${sheetExpanded ? 'expanded' : ''} ${
+                    dragHeightVh !== null ? 'dragging' : ''
+                  }`}
+                  style={
+                    dragHeightVh !== null ? { height: `${dragHeightVh}dvh` } : undefined
+                  }
                   aria-label={`${currentStop.planetName} details`}
                 >
                   <button
                     type="button"
                     className="sheet-grabber"
-                    aria-label="Toggle card height"
-                    onClick={() => setSheetExpanded((s) => !s)}
+                    aria-label="Drag or tap to resize section"
+                    onPointerDown={(e) => {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      dragStartRef.current = {
+                        y: e.clientY,
+                        startVh: sheetExpanded ? 72 : 45,
+                        moved: false,
+                      };
+                    }}
+                    onPointerMove={(e) => {
+                      const d = dragStartRef.current;
+                      if (!d) return;
+                      const dy = d.y - e.clientY;
+                      if (Math.abs(dy) > 4) d.moved = true;
+                      const deltaVh = (dy / window.innerHeight) * 100;
+                      const nextVh = Math.min(82, Math.max(32, d.startVh + deltaVh));
+                      setDragHeightVh(nextVh);
+                    }}
+                    onPointerUp={(e) => {
+                      const d = dragStartRef.current;
+                      if (!d) return;
+                      const dy = d.y - e.clientY;
+                      if (d.moved) {
+                        if (dy > 30) setSheetExpanded(true);
+                        else if (dy < -30) setSheetExpanded(false);
+                        else setSheetExpanded((dragHeightVh ?? 45) > 58);
+                      } else {
+                        setSheetExpanded((s) => !s);
+                      }
+                      dragStartRef.current = null;
+                      setDragHeightVh(null);
+                    }}
+                    onPointerCancel={() => {
+                      dragStartRef.current = null;
+                      setDragHeightVh(null);
+                    }}
                   />
-                  <div className="station-header">
+                  <div
+                    className="station-header"
+                    onPointerDown={(e) => {
+                      if ((e.target as HTMLElement).closest('button')) return;
+                      if (window.innerWidth > 860) return;
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      dragStartRef.current = {
+                        y: e.clientY,
+                        startVh: sheetExpanded ? 72 : 45,
+                        moved: false,
+                      };
+                    }}
+                    onPointerMove={(e) => {
+                      const d = dragStartRef.current;
+                      if (!d || window.innerWidth > 860) return;
+                      const dy = d.y - e.clientY;
+                      if (Math.abs(dy) > 4) d.moved = true;
+                      const deltaVh = (dy / window.innerHeight) * 100;
+                      const nextVh = Math.min(82, Math.max(32, d.startVh + deltaVh));
+                      setDragHeightVh(nextVh);
+                    }}
+                    onPointerUp={(e) => {
+                      const d = dragStartRef.current;
+                      if (!d || window.innerWidth > 860) return;
+                      const dy = d.y - e.clientY;
+                      if (d.moved) {
+                        if (dy > 30) setSheetExpanded(true);
+                        else if (dy < -30) setSheetExpanded(false);
+                        else setSheetExpanded((dragHeightVh ?? 45) > 58);
+                      }
+                      dragStartRef.current = null;
+                      setDragHeightVh(null);
+                    }}
+                    onPointerCancel={() => {
+                      dragStartRef.current = null;
+                      setDragHeightVh(null);
+                    }}
+                  >
                     <div>
                       <h2 className="station-title">{currentStop.planetName}</h2>
                       <span className="station-sector">{currentStop.sector}</span>

@@ -1171,6 +1171,15 @@
     max-height: calc(100dvh - 135px);
   }
 
+  .station-dock.dragging {
+    transition: none;
+  }
+
+  .station-header {
+    touch-action: none;
+    user-select: none;
+  }
+
   .station-title {
     font-size: 22px;
   }
@@ -1193,14 +1202,15 @@
 
   .sheet-grabber {
     display: block;
-    width: 56px;
-    height: 20px;
-    padding: 7px 0;
+    width: 72px;
+    height: 24px;
+    padding: 8px 0;
     background: transparent;
     margin: 0 auto 4px;
-    cursor: pointer;
+    cursor: grab;
     border: none;
     position: relative;
+    touch-action: none;
   }
 
   .sheet-grabber::after {
