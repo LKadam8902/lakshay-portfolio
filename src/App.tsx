@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
+  FileText,
   FolderGit2,
   Github,
   GraduationCap,
@@ -226,15 +227,25 @@ export function App() {
 
       {/* Persistent Top Corner Chrome */}
       <div className="top-chrome">
-        <a
-          href="https://github.com/LKadam8902/"
-          target="_blank"
-          rel="noreferrer"
-          className="chrome-pill glass-pill"
-        >
-          <Github size={16} />
-          GitHub
-        </a>
+        <div style={{ display: 'flex', gap: 8, pointerEvents: 'auto' }}>
+          <button
+            type="button"
+            className="chrome-pill glass-pill"
+            onClick={openExpress}
+          >
+            <FileText size={16} />
+            Résumé
+          </button>
+          <a
+            href="https://github.com/LKadam8902/"
+            target="_blank"
+            rel="noreferrer"
+            className="chrome-pill glass-pill"
+          >
+            <Github size={16} />
+            GitHub
+          </a>
+        </div>
         <button
           type="button"
           className="chrome-pill glass-pill"
@@ -299,6 +310,14 @@ export function App() {
                     {PROFILE.role} · {PROFILE.location}. {PROFILE.tagline}
                   </p>
                   <div className="hero-links">
+                    <button
+                      type="button"
+                      className="hero-link"
+                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+                      onClick={openExpress}
+                    >
+                      Résumé
+                    </button>
                     {PROFILE.links.map((l) => (
                       <a
                         key={l.label}
