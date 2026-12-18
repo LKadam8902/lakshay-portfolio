@@ -182,6 +182,17 @@ export const StationContent: React.FC<StationContentProps> = ({
           ))}
         </div>
 
+        <div className="item-card">
+          <div className="skill-group-label" style={{ margin: 0 }}>
+            Achievements
+          </div>
+          <ul className="bullet-list" style={{ marginTop: 2 }}>
+            {PROFILE.achievements.map((ach, i) => (
+              <li key={i}>{ach}</li>
+            ))}
+          </ul>
+        </div>
+
         <a href={`mailto:${PROFILE.email}`} className="hero-link">
           Let&apos;s build something together →
         </a>
@@ -442,8 +453,11 @@ export const StationContent: React.FC<StationContentProps> = ({
   return (
     <>
       <div>
-        <p className="kicker">06 · HAVE A PROJECT IN MIND?</p>
+        <p className="kicker">07 · HAVE A PROJECT IN MIND?</p>
         <p className="lead">Let&apos;s make it happen.</p>
+        <p className="muted-copy" style={{ marginTop: 4 }}>
+          {PROFILE.email} · {PROFILE.phone}
+        </p>
       </div>
 
       <div className="hero-links" style={{ marginBottom: 4 }}>

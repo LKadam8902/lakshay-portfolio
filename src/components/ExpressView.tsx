@@ -76,6 +76,16 @@ export const ExpressView: React.FC<ExpressViewProps> = ({ onBackToSpace }) => {
             </div>
           ))}
         </div>
+        <div className="item-card" style={{ marginTop: 14 }}>
+          <div className="skill-group-label" style={{ margin: 0 }}>
+            Achievements
+          </div>
+          <ul className="bullet-list" style={{ marginTop: 2 }}>
+            {PROFILE.achievements.map((ach, i) => (
+              <li key={i}>{ach}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="exp-experience" className="express-section">
@@ -205,8 +215,11 @@ export const ExpressView: React.FC<ExpressViewProps> = ({ onBackToSpace }) => {
 
       <section id="exp-contact" className="express-section" style={{ borderBottom: 'none' }}>
         <h2>06 · Contact</h2>
-        <p className="lead" style={{ marginBottom: 12 }}>
+        <p className="lead" style={{ marginBottom: 6 }}>
           Have a project in mind? Let&apos;s make it happen.
+        </p>
+        <p className="muted-copy" style={{ marginBottom: 14 }}>
+          {PROFILE.email} · {PROFILE.phone}
         </p>
         <div className="hero-links">
           {PROFILE.links.map((l) => (
